@@ -1,0 +1,48 @@
+- generic [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - progressbar [ref=e6]
+      - main [ref=e84]:
+        - generic [ref=e85]:
+          - generic [ref=e88]:
+            - img [ref=e90]
+            - generic [ref=e95]: Acceder con Google
+          - generic [ref=e96]:
+            - heading "Te damos la bienvenida" [level=1] [ref=e97]
+            - generic [ref=e101]:
+              - img [ref=e103]
+              - generic [ref=e106]: daner.salazar34910@ucaldas.edu.co
+        - generic [ref=e115]:
+          - generic [ref=e123]:
+            - textbox "Ingresa tu contraseña" [active] [ref=e124]
+            - generic: Ingresa tu contraseña
+          - generic [ref=e131]:
+            - generic [ref=e134] [cursor=pointer]:
+              - checkbox "Mostrar contraseña" [ref=e135]
+              - generic:
+                - img
+            - generic [ref=e138] [cursor=pointer]: Mostrar contraseña
+        - generic [ref=e140]:
+          - button "Siguiente" [ref=e144] [cursor=pointer]:
+            - generic [ref=e147]: Siguiente
+          - button "Probar otro método" [ref=e151]:
+            - generic [ref=e154]: Probar otro método
+    - contentinfo [ref=e69]:
+      - combobox "Cambiar de idioma Español (Latinoamérica)" [ref=e73] [cursor=pointer]:
+        - generic:
+          - generic: Español (Latinoamérica)
+        - generic:
+          - img
+      - list [ref=e75]:
+        - listitem [ref=e76]:
+          - link "Ayuda" [ref=e77] [cursor=pointer]:
+            - /url: https://support.google.com/accounts?hl=es-419&p=account_iph
+        - listitem [ref=e78]:
+          - link "Privacidad" [ref=e79] [cursor=pointer]:
+            - /url: https://accounts.google.com/TOS?loc=CO&hl=es-419&privacy=true
+        - listitem [ref=e80]:
+          - link "Condiciones" [ref=e81] [cursor=pointer]:
+            - /url: https://accounts.google.com/TOS?loc=CO&hl=es-419
+  - iframe [ref=e82]:
+    
+  - generic [ref=e157]: Te damos la bienvenida

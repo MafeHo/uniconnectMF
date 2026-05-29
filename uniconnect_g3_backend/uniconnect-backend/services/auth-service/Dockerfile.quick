@@ -1,0 +1,23 @@
+FROM node:20-alpine
+WORKDIR /app
+
+# Copy only the compiled dist and package.json
+COPY dist /app/uniconnect_g3_backend/uniconnect-backend/services/auth-service/dist
+COPY package.json /app/uniconnect_g3_backend/uniconnect-backend/services/auth-service/
+
+# Copy shared packages dist
+COPY packages/database/dist /app/packages/database/dist
+COPY packages/database/package.json /app/packages/database/
+COPY packages/shared/dist /app/packages/shared/dist
+COPY packages/shared/package.json /app/packages/shared/
+COPY packages/api-types/dist /app/packages/api-types/dist
+COPY packages/api-types/package.json /app/packages/api-types/
+
+# Copy node_modules links
+COPY node_modules /app/node_modules
+COPY pnpm-lock.yaml /app/
+COPY package.json /app/
+COPY pnpm-workspace.yaml /app/
+
+WORKDIR /app/uniconnect_g3_backend/uniconnect-backend/services/auth-service
+CMD ["node", "dist/index.js"]

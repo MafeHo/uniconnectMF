@@ -1,0 +1,104 @@
+name: Uniconnect CD - Despliegue en Fly.io
+
+on:
+  push:
+    branches: [ "main", "feature/auth-service-unit-tests", "actualizar-pruebas" ]
+
+jobs:
+  test:
+    name: 1. Instalar dependencias, ejecutar pruebas y verificar cobertura
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: uniconnect_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: 1.1. Clonar el repositorio
+        uses: actions/checkout@v4
+
+      - name: 1.2. Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: 1.3. Instalar todas las dependencias (Monorepo Workspaces)
+        run: |
+          npm ci
+
+      - name: 1.4. Compilar paquetes compartidos
+        run: |
+          cd packages/database && npm run build
+          cd ../shared && npm run build
+
+      - name: 1.5. Esperar a que PostgreSQL esté listo
+        run: |
+          until pg_isready -h localhost -p 5432 -U postgres; do
+            echo "Esperando PostgreSQL..."
+            sleep 2
+          done
+
+      - name: 1.6. Ejecutar migraciones TypeORM en base de datos de test
+        env:
+          NODE_ENV: test
+          PGHOST: localhost
+          PGPORT: 5432
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: uniconnect_test
+        run: |
+          cd packages/database && npx typeorm migration:run -d src/data-source.ts
+
+      - name: 1.7. Ejecutar pruebas con reporte y validación estricta de cobertura
+        env:
+          NODE_ENV: test
+          PORT: 3003
+          BASE_URL: http://localhost:3001
+          PGHOST: localhost
+          PGPORT: 5432
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: uniconnect_test
+          PG_SSL: "false"
+          GOOGLE_CLIENT_ID: mock-id
+          GOOGLE_CLIENT_SECRET: mock-secret
+          JWT_SECRET: qa_secret_key_123
+        run: |
+          npm run test:coverage
+
+      - name: 1.8. Guardar y persistir reporte HTML de cobertura como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jest-coverage-report
+          path: coverage/
+          retention-days: 14
+
+#  deploy:
+#    name: 2. Construir y Desplegar en Fly.io
+#    needs: test
+#    runs-on: ubuntu-latest
+#    steps:
+#      - name: 2.1. Clonar el repositorio
+#        uses: actions/checkout@v4
+#
+#      - name: 2.2. Instalar Flyctl
+#        uses: superfly/flyctl-actions/setup-flyctl@master
+#
+#      - name: 2.3. Build y Deploy a Fly.io
+#        run: |
+#          flyctl deploy --remote-only --app tu-nombre-de-app-en-fly
+#        env:
+#          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

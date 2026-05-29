@@ -1,0 +1,20 @@
+- generic [ref=e4]:
+  - heading "Login to UniConnect" [level=1] [ref=e5]
+  - button "Continue with Google" [ref=e6] [cursor=pointer]:
+    - img [ref=e7]
+    - generic [ref=e12]: Continue with Google
+  - generic [ref=e17]: Or continue with email
+  - generic [ref=e18]:
+    - generic [ref=e19]:
+      - generic [ref=e20]: Email
+      - textbox "Email" [ref=e21]:
+        - /placeholder: you@university.edu
+    - generic [ref=e22]:
+      - generic [ref=e23]: Password
+      - textbox "Password" [ref=e24]:
+        - /placeholder: ••••••••
+    - button "Login" [ref=e25] [cursor=pointer]
+  - paragraph [ref=e26]:
+    - text: Don't have an account?
+    - link "Register" [ref=e27] [cursor=pointer]:
+      - /url: /register

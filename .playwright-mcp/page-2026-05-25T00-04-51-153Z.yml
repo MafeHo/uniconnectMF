@@ -1,0 +1,43 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - progressbar [ref=e6]
+      - main [ref=e14]:
+        - generic [ref=e15]:
+          - generic [ref=e18]:
+            - img [ref=e20]
+            - generic [ref=e25]: Iniciar sesión con Google
+          - generic [ref=e26]:
+            - heading "Selecciona una cuenta" [level=1] [ref=e27]
+            - generic [ref=e29]:
+              - text: Ir a
+              - button "Unniconect" [ref=e30] [cursor=pointer]
+        - list [ref=e41]:
+          - listitem [ref=e42]:
+            - link "DANER ALEJANDRO SALAZAR COLORADO daner.salazar34910@ucaldas.edu.co" [ref=e43] [cursor=pointer]:
+              - generic [ref=e47]:
+                - generic [ref=e48]: DANER ALEJANDRO SALAZAR COLORADO
+                - generic [ref=e49]: daner.salazar34910@ucaldas.edu.co
+          - listitem [ref=e50]:
+            - link "Usar otra cuenta" [ref=e51] [cursor=pointer]:
+              - generic [ref=e52]:
+                - img [ref=e54]
+                - generic [ref=e57]: Usar otra cuenta
+    - contentinfo [ref=e62]:
+      - combobox "Cómo cambiar de idioma Español (España)" [ref=e66] [cursor=pointer]:
+        - generic:
+          - generic: Español (España)
+        - generic:
+          - img
+      - list [ref=e68]:
+        - listitem [ref=e69]:
+          - link "Ayuda" [ref=e70] [cursor=pointer]:
+            - /url: https://support.google.com/accounts?hl=es&p=account_iph
+        - listitem [ref=e71]:
+          - link "Privacidad" [ref=e72] [cursor=pointer]:
+            - /url: https://accounts.google.com/TOS?loc=CO&hl=es&privacy=true
+        - listitem [ref=e73]:
+          - link "Términos" [ref=e74] [cursor=pointer]:
+            - /url: https://accounts.google.com/TOS?loc=CO&hl=es
+  - iframe [ref=e75]:
+    

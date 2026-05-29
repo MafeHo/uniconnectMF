@@ -1,0 +1,40 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - progressbar [ref=e6]
+      - main [ref=e159]:
+        - generic [ref=e160]:
+          - generic [ref=e163]:
+            - img [ref=e165]
+            - generic [ref=e170]: Acceder con Google
+          - generic [ref=e171]:
+            - heading "Verificación en 2 pasos" [level=1] [ref=e172]
+            - generic [ref=e173]: Para proteger tu cuenta, Google quiere asegurarse de que realmente seas tú la persona que intenta acceder
+            - generic [ref=e177]:
+              - img [ref=e179]
+              - generic [ref=e182]: daner.salazar34910@ucaldas.edu.co
+        - generic [ref=e188]:
+          - heading "Verificando tu identidad…" [level=2] [ref=e190]:
+            - generic [ref=e191]: Verificando tu identidad…
+          - generic [ref=e194]: Completa el acceso con tu llave de seguridad
+        - button "Probar otro método" [ref=e200]:
+          - generic [ref=e203]: Probar otro método
+    - contentinfo [ref=e69]:
+      - combobox "Cambiar de idioma Español (Latinoamérica)" [ref=e73] [cursor=pointer]:
+        - generic:
+          - generic: Español (Latinoamérica)
+        - generic:
+          - img
+      - list [ref=e75]:
+        - listitem [ref=e76]:
+          - link "Ayuda" [ref=e77] [cursor=pointer]:
+            - /url: https://support.google.com/accounts?hl=es-419&p=account_iph
+        - listitem [ref=e78]:
+          - link "Privacidad" [ref=e79] [cursor=pointer]:
+            - /url: https://accounts.google.com/TOS?loc=CO&hl=es-419&privacy=true
+        - listitem [ref=e80]:
+          - link "Condiciones" [ref=e81] [cursor=pointer]:
+            - /url: https://accounts.google.com/TOS?loc=CO&hl=es-419
+  - iframe [ref=e82]:
+    
+  - generic [ref=e205]: Verificación en 2 pasos Para proteger tu cuenta, Google quiere asegurarse de que realmente seas tú la persona que intenta acceder

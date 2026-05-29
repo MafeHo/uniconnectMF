@@ -1,0 +1,36 @@
+node_modules
+.git
+.gitignore
+*.md
+.env
+.env.*
+coverage
+dist
+.DS_Store
+.idea
+.vscode
+*.log
+*.tsbuildinfo
+**/*.tsbuildinfo
+pnpm-lock.yaml.backup
+
+# Excluir mobile del build context de backend
+uniconnect_g3/node_modules
+uniconnect_g3/.expo
+uniconnect_g3/.git
+
+# Excluir web del build context de backend
+uniconnect_web/node_modules
+
+# Excluir backend del build context de frontend
+uniconnect_g3_backend/node_modules
+uniconnect_g3_backend/uniconnect-backend/node_modules
+uniconnect_g3_backend/uniconnect-backend/services/*/node_modules
+uniconnect_g3_backend/uniconnect-backend/gateway/node_modules
+uniconnect_g3_backend/uniconnect-backend/dist
+uniconnect_g3_backend/uniconnect-backend/services/*/dist
+uniconnect_g3_backend/uniconnect-backend/gateway/dist
+
+# Excluir paquetes compilados
+packages/*/node_modules
+packages/*/dist
